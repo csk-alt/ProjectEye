@@ -81,6 +81,35 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <Style x:Key="SliderValueTextBoxStyle" TargetType="{x:Type TextBox}">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="MinWidth" Value="34" />
+        <Setter Property="Foreground" Value="{DynamicResource FontBrush}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource FontBrush}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource InputFocusedBorderBrush}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="IBeam" />
+        <Setter Property="MaxLength" Value="4" />
+        <Setter Property="InputMethod.IsInputMethodEnabled" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TextBox}">
+                    <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      Focusable="False"
+                                      HorizontalScrollBarVisibility="Hidden"
+                                      VerticalScrollBarVisibility="Hidden" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <c:NumberToStringConver x:Key="nts"/>
 
     <!--Template when the orientation of the Slider is Horizontal.-->
@@ -114,12 +143,10 @@
                    Path=Parent.ActualWidth}" Visibility="Collapsed"/>
             <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                 <TextBlock Text="{TemplateBinding Tag}" VerticalAlignment="Center"/>
-                <Border Margin="10,0,0,0" Background="#39393d" HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="2" Padding="4">
-                    <TextBlock x:Name="ValueBlock" RenderTransformOrigin="0.5,0.5" Text="{TemplateBinding Value,Converter={StaticResource nts}}" >
-                        <TextBlock.RenderTransform>
-                            <ScaleTransform ScaleX="1" ScaleY="1"/>
-                        </TextBlock.RenderTransform>
-                    </TextBlock>
+                <Border x:Name="ValueBorder" Margin="10,0,0,0" Background="#39393d" BorderBrush="Transparent" BorderThickness="1" HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="2">
+                    <TextBox x:Name="ValueBlock"
+                             Style="{StaticResource SliderValueTextBoxStyle}"
+                             c:SliderValueInputHelper.TargetSlider="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
                 </Border>
             </StackPanel>
             <Border x:Name="TrackBackground"
@@ -207,6 +234,13 @@
               Property="Visibility"
               Value="Visible" />
             </Trigger>
+            <Trigger SourceName="ValueBorder" Property="IsMouseOver" Value="True">
+                <Setter TargetName="ValueBorder" Property="BorderBrush" Value="{DynamicResource InputEnterBorderBrush}" />
+            </Trigger>
+            <Trigger SourceName="ValueBlock" Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="ValueBorder" Property="BorderBrush" Value="{DynamicResource InputFocusedBorderBrush}" />
+                <Setter TargetName="ValueBorder" Property="Background" Value="#2b2b2f" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -216,6 +250,9 @@
         <Setter Property="OverridesDefaultStyle"
           Value="true" />
         <Setter Property="Foreground" Value="{DynamicResource FontBrush}"/>
+        <Setter Property="IsMoveToPointEnabled" Value="False"/>
+        <Setter Property="IsSnapToTickEnabled" Value="True"/>
+        <Setter Property="TickFrequency" Value="1"/>
 
         <Style.Triggers>
             <Trigger Property="Orientation"

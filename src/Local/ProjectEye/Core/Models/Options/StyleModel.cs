@@ -89,6 +89,10 @@ namespace ProjectEye.Core.Models.Options
         /// 全屏提示窗口鼠标穿透
         /// </summary>
         public bool IsThruTipWindow { get; set; } = false;
+        /// <summary>
+        /// 全屏提示窗口是否显示图像
+        /// </summary>
+        public bool IsShowTipImage { get; set; } = true;
 
         /// <summary>
         /// 语言

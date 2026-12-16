@@ -271,5 +271,22 @@ namespace ProjectEye.Models
                 OnPropertyChanged();
             }
         }
+
+        private Visibility TipImageVisibility_ = Visibility.Visible;
+        /// <summary>
+        /// 提示窗口图像可视状态
+        /// </summary>
+        public Visibility TipImageVisibility
+        {
+            get
+            {
+                return TipImageVisibility_;
+            }
+            set
+            {
+                TipImageVisibility_ = value;
+                OnPropertyChanged();
+            }
+        }
     }
 }

@@ -43,6 +43,7 @@
     <sys:String x:Key="Lang_Specifythetime">Specify the time</sys:String>
     <sys:String x:Key="Lang_Showbuttonsinfullscreennotification">Show buttons in fullscreen notification</sys:String>
     <sys:String x:Key="Lang_Enablemousepassthroughduringfullscreennotification">Enable mouse passthrough during fullscreen notification</sys:String>
+    <sys:String x:Key="Lang_Showimageinfullscreennotification">Show image in fullscreen notification</sys:String>
     <sys:String x:Key="Lang_Enableanimation">Enable animation</sys:String>
     <sys:String x:Key="Lang_Fullscreennotificationanimation">Fullscreen notification animation</sys:String>
     <sys:String x:Key="Lang_Zoomfrombottom-rightcorner">Zoom from bottom-right corner</sys:String>

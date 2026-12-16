@@ -279,6 +279,13 @@ namespace ProjectEye.ViewModels
                         //    imageElement.Source = BitmapImager.Load("pack://application:,,,/Project1.UI;component/Assets/Images/sunglasses.png");
                         //    //imageElement.Source = new BitmapImage(new Uri("pack://application:,,,/Project1.UI;component/Assets/Images/sunglasses.png", UriKind.RelativeOrAbsolute));
                         //}
+                        BindingOperations.SetBinding(imageElement, UIElement.VisibilityProperty, new Binding()
+                        {
+                            Source = this,
+                            Path = new PropertyPath("TipImageVisibility"),
+                            Mode = BindingMode.OneWay,
+                            UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged
+                        });
                         container.Children.Add(imageElement);
                         break;
                 }
@@ -439,6 +446,9 @@ namespace ProjectEye.ViewModels
 
             //鼠标穿透
             IsThruWindow = config.options.Style.IsThruTipWindow;
+
+            //是否显示图像
+            TipImageVisibility = config.options.Style.IsShowTipImage ? Visibility.Visible : Visibility.Collapsed;
 
         }
 

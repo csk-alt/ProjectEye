@@ -147,6 +147,7 @@
     <Compile Include="Models\TipModel.cs" />
     <Compile Include="Models\UINotifyPropertyChanged.cs" />
     <Compile Include="Resources\Converters\NumberToStringConver.cs" />
+    <Compile Include="Resources\Converters\SliderValueInputHelper.cs" />
     <Compile Include="Resources\Converters\SliderValueToWidthConver.cs" />
     <Compile Include="ViewModels\AsyncCommand.cs" />
     <Compile Include="ViewModels\Command.cs" />
